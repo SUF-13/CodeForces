@@ -1,5 +1,4 @@
-// Online C++ compiler (editor)
-// Write and run C++ online using this editor.
+
 
 #include <iostream>
 #include <vector>
@@ -7,21 +6,26 @@
 using namespace std;
 
 void solve(){
-    int n;
+    long long n;
     cin>>n;
 
-    vector<int> hei(n+1);
+    vector<long long> hei(n+1);
 
-    int sum=0;
-    int avg;
+    long long sum=0;
+    long long avg;
 
-    vector<int> ans(n+1);
+    vector<long long> ans(n+1);
     
-    for(int i=1;i<n+1;i++){
+    for(long long i=1;i<n+1;i++){
         cin>>hei[i];
         sum += hei[i];
         avg = sum/i;
-        ans[i] = avg;
+        if(i!=1){
+            ans[i] = min(ans[i-1], avg);
+        }
+        else{
+            ans[i] = avg;
+        }
     }
 
     for(int i=1;i<n+1;i++){
