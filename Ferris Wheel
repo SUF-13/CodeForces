@@ -1,0 +1,42 @@
+
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+
+    int n, x;
+    cin>>n>>x;
+
+    vector<int> weig(n);
+
+    for(int i=0;i<n;i++){
+        cin>>weig[i];
+    }
+
+    sort(weig.begin(), weig.end());
+
+    int st=0;
+    int en=n-1;
+    int gondos=0;
+    
+    while(st<=en){
+        if(weig[st]+weig[en] <= x){
+            gondos++;
+            st++;
+            en--;
+        }
+
+        else{
+            gondos++;
+            en--;
+        }    
+    }
+    
+    cout<<gondos<<endl;
+    
+    return 0;
+}
