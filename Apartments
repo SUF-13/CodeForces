@@ -1,0 +1,52 @@
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+
+
+int main() {
+
+    int n, m, k;
+
+    cin>>n>>m>>k;
+
+    vector<int> d_aparts(n);
+    for(int i=0;i<n;i++){
+        cin>>d_aparts[i];
+    }
+
+    vector<int> s_aparts(m);
+    for(int i=0;i<m;i++){
+        cin>>s_aparts[i];
+    }
+
+    sort(d_aparts.begin(), d_aparts.end());
+    sort(s_aparts.begin(), s_aparts.end());
+    
+    int catered=0;
+
+    int i=0, j=0;
+  
+    while(i<n && j<m){
+      if(abs(s_aparts[j] - d_aparts[i]) <=k ){
+        catered++;
+        i++;
+        j++;
+      }
+      else if(s_aparts[j] < d_aparts[i]-k){
+        j++;
+      }
+      else if(s_aparts[j] > d_aparts[i]+k){
+        i++;
+      }
+      
+    }
+  
+
+    cout<<catered<<endl;
+    
+    return 0;
+}
